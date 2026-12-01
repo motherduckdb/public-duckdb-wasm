@@ -14,12 +14,16 @@ if [[ "${DEV}" = "0" ]] ; then
 	for PKG in ${PROJECT_ROOT}/packages/* ; do
 		cd ${PKG}
 		npm version ${VERSION}
+		# Mark MotherDuck builds: 1.33.0 -> 1.33.0-md
+		npm version "${VERSION}-md"
 	done
-else 
+else
 	for PKG in ${PROJECT_ROOT}/packages/* ; do
 		cd ${PKG}
 		npm version ${VERSION}
 		npm version prerelease --preid="dev"${DEV}
+		# Mark MotherDuck builds: 1.33.1-dev128.0 -> 1.33.1-dev128.0-md
+		npm version "$(node -p "require('./package.json').version")-md"
 	done
 fi
 echo "TAG=${TAG}"
