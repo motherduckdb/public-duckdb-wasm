@@ -1211,7 +1211,7 @@ jobs:
               env:
                   NODE_AUTH_TOKEN: ${{ secrets.NPM_PUBLISH_TOKEN }}
                   TAG: 'next'
-              if: env.NODE_AUTH_TOKEN != null && github.ref == 'refs/heads/td/2.0.1'
+              if: env.NODE_AUTH_TOKEN != null && github.ref == 'refs/heads/td/md-release-patched-2.0.1-delim-join'
               run: |
                   echo "${TAG}"
                   ./scripts/npm_publish_lib.sh

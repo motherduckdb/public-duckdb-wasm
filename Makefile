@@ -464,6 +464,9 @@ patch_duckdb:
 	(find patches/duckdb/* -type f -name '*.patch' -print0 | xargs -0 cat | patch -p1 --forward -d submodules/duckdb) || true
 	(find patches/rapidjson/* -type f -name '*.patch' -print0 | xargs -0 cat | patch -p1 --forward -d submodules/rapidjson) || true
 	(find patches/duckdb-nanoarrow/* -type f -name '*.patch' -print0 | xargs -0 cat | patch -p1 --forward -d submodules/duckdb-nanoarrow) || true
+	@# The patches above fail silently: make sure the delim join fix this release is for made it in
+	grep -q 'case LogicalOperatorType::LOGICAL_DELIM_JOIN: {' submodules/duckdb/src/optimizer/common_subplan_optimizer.cpp \
+		|| (echo "patches/duckdb/common_subplan_clear_delim_join_maps.patch did not apply" && exit 1)
 
 apply_patches: patch_duckdb
 
